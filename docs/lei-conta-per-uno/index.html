@@ -22,19 +22,15 @@
 <link rel="apple-touch-icon" href="../img/icona-180.png">
 <link rel="preload" href="../font/sansita-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../font/commissioner.woff2" as="font" type="font/woff2" crossorigin>
-
-<link rel="stylesheet" href="../stile.css?v=d3dd4a54">
+<link rel="stylesheet" href="../stile.css?v=fa234786">
 <script>if(location.hash==='#pagina')document.documentElement.classList.add('foglio')</script>
-<script src="../dati.js?v=4d986b49" defer></script>
-<script src="../muro.js?v=40b837c3" defer></script>
-<script src="../visite.js?v=881ee498" defer></script>
+<script src="../dati.js?v=b13477a9" defer></script>
+<script src="../muro.js?v=a0b7045d" defer></script>
+<script src="../visite.js?v=ac0b3014" defer></script>
 </head>
 <body class="dentro">
 <canvas id="tela" aria-hidden="true"></canvas>
 <main>
-<div class="testa" role="heading" aria-level="1"><b role="img" aria-label="Strano ma censito"><span><i style="--g:-7deg;--s:0.0em">S</i><i style="--g:5deg;--s:-0.03em">t</i><i style="--g:-4deg;--s:0.03em">r</i><i style="--g:6deg;--s:-0.01em">a</i><i style="--g:-6deg;--s:0.03em">n</i><i style="--g:8deg;--s:-0.04em">o</i></span> <span>ma censito</span></b></div>
-<div id="muro">
-</div>
 <section id="aperta" aria-label="Storia" style="--f:#ff7aac"><div class="barra"><a id="parete" href="../">Torna alla parete</a><a id="prec" href="../passeri/">Precedente</a><a id="succ" href="../acquario/">Successiva</a></div><div id="corre"><article class="storia" id="s-ora-zero" aria-labelledby="t-ora-zero" tabindex="-1"><div class="fig" style="--bx:0.093;--by:0.016;--bw:0.782;--bh:1.397"><img data-n="pellicola_a" srcset="../img/f/pellicola_a-70.webp 70w, ../img/f/pellicola_a-140.webp 140w, ../img/f/pellicola_a.webp 328w" sizes="(max-width:700px) calc(min(84vw/0.782, 33vh/1.397)*0.310), calc(min(50vw, (100vh - 74px)*.8)*0.310)" src="../img/f/pellicola_a.webp" fetchpriority="high" width="328" height="1432" alt="Striscia di pellicola" style="left:14%;top:2%;width:31%;z-index:1;--g:4deg"><img data-n="pellicola_b" srcset="../img/f/pellicola_b-70.webp 70w, ../img/f/pellicola_b-140.webp 140w, ../img/f/pellicola_b.webp 328w" sizes="(max-width:700px) calc(min(84vw/0.782, 33vh/1.397)*0.310), calc(min(50vw, (100vh - 74px)*.8)*0.310)" src="../img/f/pellicola_b.webp" width="328" height="1434" alt="Striscia di pellicola" style="left:53%;top:4%;width:31%;z-index:2;--g:-3deg"></div>
 <div class="testo"><p class="vol"><span>IX Censimento generale della popolazione, 4 novembre 1951, <b class="u">vol. VIII</b>, Atti del censimento</span></p><a class="vera" href="#pagina">Guarda la pagina vera</a><h1 id="t-ora-zero">Lei conta per uno</h1><p class="luogo">Italia, censimento del 4 novembre 1951</p>
 <p>Nel 1951 si fece il primo censimento dopo la guerra. Molti erano diffidenti. Così l’Istituto Luce girò un documentario, «L’ora zero», e l’ISTAT ne ha stampato il copione negli atti del censimento.</p>
@@ -51,23 +47,6 @@
 </div><noscript><img id="pagina" class="intera" src="../img/s/47.webp" loading="lazy" width="1800" height="2475" alt="Pagina originale del volume"></noscript>
 <dl><dt>Dubbi</dt><dd>Non trovata altrove, dopo una sola ricerca in rete. Noi abbiamo letto il copione, non visto il film: può darsi che sia nell’archivio Luce, non l’abbiamo controllato. I personaggi sono inventati.</dd><dt>Fonte</dt><dd>ISTAT, Biblioteca digitale. IX Censimento generale della popolazione, 4 novembre 1951, vol. VIII, Atti del censimento, pp. 137-146 del file (118-121 stampate); la citazione è a p. 143 del file (120 stampata), i fotogrammi a p. 140 del file. <a href="https://creativecommons.org/licenses/by/4.0/deed.it">CC BY 4.0</a>.</dd><dt>Le figure</dt><dd>Fotogrammi del film, dalle pagine del volume.</dd></dl></div></article></div></section>
 </main>
-<button type="button" id="apri-elenco" aria-expanded="false" aria-controls="elenco">Elenco delle storie</button>
-<button type="button" id="prossima">Prossima figura</button>
-<div id="zoom" role="group" aria-label="Vista della parete"><button type="button" id="meno" aria-label="Allontana">−</button><button type="button" id="piu" aria-label="Avvicina">+</button></div>
-<nav id="elenco" aria-label="Elenco delle storie" hidden><header><h2><b>Strano ma censito</b>Elenco delle storie</h2><button type="button" id="chiudi-elenco">Chiudi</button></header><ul>
-<li><a href="../due-rane/"><b>Due rane contro la congiuntivite</b><small>Istituto nazionale di economia agraria, Monografie di famiglie agricole, vol. XIII, Roma 1937</small></a></li>
-<li><a href="../luna-park/"><b>Il censimento del luna park</b><small>Censimento industriale e commerciale 1937-1939, vol. VII, Industrie varie e fono-cinematografiche, servizi industriali</small></a></li>
-<li><a href="../negromanti/"><b>I negromanti del censimento</b><small>11° Censimento generale della popolazione 1971, vol. XI, Atti del censimento</small></a></li>
-<li><a href="../cane-mangia-questionario/"><b>Il cane ha mangiato il censimento</b><small>La progettazione dei censimenti 1991, vol. 2, Censimento della popolazione, il piano di rilevazione</small></a></li>
-<li><a href="../passeri/"><b>Il contratto con i passeri</b><small>Istituto nazionale di economia agraria, Monografie di famiglie agricole, vol. 15, 1939</small></a></li>
-<li><a href="../lei-conta-per-uno/"><b>Lei conta per uno</b><small>IX Censimento generale della popolazione, 4 novembre 1951, vol. VIII, Atti del censimento</small></a></li>
-<li><a href="../acquario/"><b>Il censimento dentro l’acquario</b><small>Censimento della popolazione 1901, Relazione sui lavori preparatori</small></a></li>
-<li><a href="../fiabe-al-telefono/"><b>Un milione e mezzo di fiabe al telefono</b><small>Rapporto annuale 1993, La situazione del Paese</small></a></li>
-<li><a href="../streghe/"><b>Le streghe nella statistica</b><small>Risultati dell’inchiesta sulle condizioni igieniche e sanitarie nei comuni del Regno, 1885, parte I</small></a></li>
-<li><a href="../calciatore-impiegato/"><b>Il calciatore è un impiegato</b><small>VIII Censimento generale della popolazione, 21 aprile 1936, vol. I, Atti del censimento, parte II, Atti relativi alle classificazioni professionali</small></a></li>
-<li><a href="../impiegata-licenziata/"><b>La politica demografica va a farsi friggere</b><small>Annali di statistica, serie X, vol. 8, 1996, «Mussolini e la statistica pubblica italiana»</small></a></li>
-<li><a href="../trebbiatura-con-ballo/"><b>La trebbiatura è una festa da ballo</b><small>Annali di statistica, serie X, vol. 22, 2000, Melchiorre Gioia, Statistica del dipartimento dell’Adda</small></a></li>
-</ul><p>Pagine ripulite, ritagliate e in parte coperte. L’ISTAT non ha partecipato a questo sito.</p><p>Una rubrica di <a href="https://davidecaniatti.com/">Davide Caniatti</a></p><button type="button" id="cookie">Cookie</button></nav>
 <div id="didascalia" hidden><p id="vol"></p><button type="button" id="torna">Torna alla parete</button><button type="button" id="rientra">Torna alla storia</button></div>
 <div id="lente" role="dialog" aria-modal="true" aria-label="Pagina del volume ingrandita" hidden><button type="button">Chiudi</button><div></div></div>
 </body>

@@ -31,6 +31,8 @@ function chiedi(fuoco){
  }
  box.hidden=false;alza();if(fuoco)box.querySelector('button').focus();
 }
-var b=document.getElementById('cookie');if(b)b.onclick=function(){chiedi(true)};
+document.querySelectorAll('.cookie').forEach(function(b){b.onclick=function(){chiedi(true)}});
+/* tornando indietro la pagina puo' essere quella di prima: se intanto si e' risposto altrove, la domanda sparisce */
+addEventListener('pageshow',function(e){if(e.persisted&&box&&!box.hidden&&letta()){box.hidden=true;alza();if(letta()==='granted')avvia()}});
 var v=letta();if(v==='granted')avvia();else if(v==='denied')togli();else chiedi();
 })();
