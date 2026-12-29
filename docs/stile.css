@@ -1,0 +1,111 @@
+@font-face{font-family:Sansita;font-weight:800;font-display:swap;src:url(font/sansita-800.woff2) format('woff2')}
+@font-face{font-family:Sansita;font-weight:400;font-display:swap;src:url(font/sansita-400.woff2) format('woff2')}
+@font-face{font-family:Commissioner;font-weight:400 700;font-display:swap;src:url(font/commissioner.woff2) format('woff2')}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#c9c9c9;color:#000;-webkit-text-size-adjust:100%}
+body{font:400 19px/1.5 Commissioner,sans-serif}
+ul{list-style:none;margin:0;padding:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+[hidden]{display:none!important}
+:focus{outline:0}.tasti :focus-visible{outline:4px solid #000;outline-offset:3px}
+#tela{position:fixed;inset:0;width:100vw;height:100vh;touch-action:none;cursor:grab}
+#tela.mano{cursor:pointer}.tira *{cursor:grabbing!important}
+.dentro #tela{cursor:default}
+#muro{opacity:0;position:fixed;left:0;top:0;width:0;height:0;transform-origin:0 0;transition:opacity .16s}
+/* accanto a ogni strappo: il titolo del volume, poi la frase */
+#muro a{position:absolute;left:var(--x);top:var(--y);width:var(--w);display:block;-webkit-touch-callout:none;color:#000;text-decoration:none;touch-action:none;user-select:none;-webkit-user-drag:none}
+.tasti #muro a:focus-visible{outline:4px solid #000;outline-offset:8px}
+.vol{display:block;text-wrap:pretty;font:400 15.5px/1.42 Commissioner,sans-serif;margin-bottom:9px}
+.vol span{background:#fff;padding:.16em .42em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.frase{display:block;font:800 calc(var(--c)*1px)/1.13 Sansita,sans-serif;letter-spacing:-.005em;text-wrap:pretty}
+.strisce .frase{line-height:1.33}.strisce .frase span{background:#ff6ea8;padding:.1em .28em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#muro a.su .frase{text-decoration:underline;text-decoration-thickness:.09em;text-underline-offset:.12em}
+/* comandi sulla parete */
+.testa{position:fixed;left:0;top:0;margin:0;width:var(--l);height:calc(var(--l)*.56);--l:clamp(240px,20.5vw,330px);background:url(img/testata.webp) 0 0/100% 100% no-repeat;font:800 calc(var(--l)*.232)/1 Sansita,sans-serif;pointer-events:none;transform-origin:0 0}
+.testa b{font-weight:inherit}
+.testa span{position:absolute;left:9%;top:9%;white-space:nowrap;letter-spacing:-.02em;transform:rotate(-3deg);transform-origin:0 50%}
+.testa span+span{top:49%;left:9.5%;font-size:.601em;letter-spacing:-.012em}
+.testa i{display:inline-block;font-style:normal;transform:translateY(var(--s)) rotate(var(--g))}
+#apri-elenco{position:fixed;right:0;top:0;background:#000;color:#fff;padding:15px 22px 16px;font:800 20px/1.1 Sansita,sans-serif}
+#prossima{display:none;position:fixed;right:0;bottom:0;background:#000;color:#fff;font:800 20px/1.1 Sansita,sans-serif;padding:0 22px;height:52px}
+#zoom{position:fixed;right:0;bottom:0;display:flex;background:#fff}
+#zoom button{width:54px;height:52px;font:400 30px/1 Commissioner,sans-serif}
+#zoom button:hover{background:#000;color:#fff}
+#apri-elenco:hover{background:#ff6ea8;color:#000}
+.testa,#apri-elenco,#zoom,#prossima{z-index:3}
+.dentro .testa,.dentro #apri-elenco,.dentro #zoom,.dentro #prossima{display:none}
+#elenco{position:fixed;z-index:4;right:0;top:0;bottom:0;width:min(560px,100vw);background:#fff;overflow-y:auto;padding:26px 34px 40px}
+#elenco header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px}
+#elenco h2{margin:0;font:400 27px/1 Sansita,sans-serif}#elenco>p{margin:22px 0 0;font-size:15.5px;line-height:1.45}#elenco h2 b{font-size:38px;line-height:1;margin-bottom:7px}
+#elenco header button,.barra a{font:800 20px/1.1 Sansita,sans-serif;padding:8px 0}
+#elenco li a{display:block;padding:11px 0;color:#000;text-decoration:none}
+#elenco b{display:block;font:800 25px/1.12 Sansita,sans-serif}
+#elenco small{display:block;font:400 16px/1.38 Commissioner,sans-serif;margin-top:3px}
+#elenco a:hover b,#elenco header button:hover,.barra a:hover,#lente button:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+/* sotto la pagina vera */
+#didascalia{position:fixed;z-index:4;left:0;right:0;bottom:0;background:#fff;display:flex;gap:16px 34px;align-items:center;padding:17px 26px 18px}
+#didascalia p{margin:0 auto 0 0;font:400 18px/1.4 Commissioner,sans-serif;max-width:52em}
+#didascalia button{white-space:nowrap;font:800 20px/1.1 Sansita,sans-serif;padding:8px 0}
+#didascalia button:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+#didascalia #rientra{background:#000;color:#fff;padding:11px 18px 12px}
+/* storia aperta */
+#aperta{position:fixed;inset:0;z-index:5;display:grid;grid-template-rows:auto minmax(0,1fr);background:var(--f)}
+.barra a{color:#000;text-decoration:none}
+.foglio #aperta{display:none}
+.barra{display:flex;justify-content:flex-end;gap:28px;padding:16px 34px 10px;background:var(--f);z-index:3}
+#corre{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#000 transparent}
+#aperta.nasce,.nasce .barra{background:transparent}#aperta.nasce{pointer-events:none}
+.nasce #corre{overflow:hidden;padding-right:var(--sb,0)}.larga #corre{overflow:visible}.fig img,.stessa{cursor:pointer}
+.testo,.barra a{transition:opacity .28s}
+.nasce .testo,.nasce .barra a{opacity:0;transition:none}.parole .testo,.parole .barra a{opacity:1;transition:opacity .2s}
+.storia{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100%}
+.fig{position:sticky;top:0;align-self:start;height:calc(100vh - 74px);max-width:100%;justify-self:center;aspect-ratio:4/5}
+.fig img{position:absolute;height:auto;transform:rotate(var(--g))}
+.testo{padding:14px 6vw 90px 3vw;max-width:760px}
+.testo .vol{font-size:17px;line-height:1.5;margin:0 0 16px .4em}
+.vera{display:inline-block;margin:0 0 24px;background:#000;color:#fff;text-decoration:none;font:800 20px/1.1 Sansita,sans-serif;padding:11px 18px 12px}.vera:hover{background:#fff;color:#000}
+.testo h1{margin:0;font:800 clamp(38px,4.6vw,70px)/.98 Sansita,sans-serif;letter-spacing:-.015em;text-wrap:balance}.tasti .storia:focus-visible{outline:0}
+.testo .luogo{margin:16px 0 30px;font:400 23px/1.25 Sansita,sans-serif}
+.testo p{margin:0 0 .85em}
+.testo blockquote{margin:30px 0 32px;font:400 30px/1.24 Sansita,sans-serif}
+.testo blockquote p{margin:0 0 .3em}
+.testo .colpisce{font-weight:700}
+.ritagli{margin:38px 0 34px;display:grid;gap:16px}
+.ritaglio{display:block;width:100%;background:#fff;cursor:zoom-in}.ritaglio.stessa{cursor:pointer}
+.ritaglio img{display:block;width:100%;height:auto}
+dl{margin:0;font-size:17px;line-height:1.45}
+dt{font:800 19px/1.2 Sansita,sans-serif;margin:0 0 4px}
+dd{margin:0 0 20px}
+dl a{color:inherit}
+#lente{position:fixed;inset:0;z-index:9;background:#fff;overflow:auto}
+#lente div{padding:78px 3vw 40px}
+#lente img{display:block;margin:auto;width:min(94vw,1500px);height:auto}
+#lente button{position:fixed;right:0;top:0;padding:15px 22px 16px;background:#000;color:#fff;font:800 20px/1.1 Sansita,sans-serif}
+@media (max-width:1100px){.testo h1{font-size:42px}.testo blockquote{font-size:25px}.testo{padding-right:34px}.storia{grid-template-columns:minmax(0,43%) minmax(0,1fr)}.fig{height:auto;width:100%;top:9vh;margin-top:9vh}.barra{padding-right:34px}}
+/* dito: bersagli alti almeno 44 punti */
+@media (pointer:coarse),(max-width:700px){
+ #prossima{display:block;right:108px}
+ .barra a,#didascalia button,#elenco header button,#lente button{min-height:44px}.barra a{display:flex;align-items:center}#elenco li a{min-height:48px}.vera{padding:12px 20px 13px}
+ .barra{padding-top:8px;padding-bottom:4px}dl a{padding:11px 0}dl dd:last-child{line-height:1.75}
+}
+@media (max-width:700px){
+ #muro a{left:var(--tx);top:var(--ty);width:var(--tw)}.frase{font-size:calc(var(--tc)*1px)}
+ .strisce .frase{line-height:1.13}.strisce .frase span{background:none;padding:0}.tstrisce .frase{line-height:1.33}.tstrisce .frase span{background:#ff6ea8;padding:.1em .28em}
+ .testa{--l:min(47vw,210px)}#apri-elenco{font-size:18px;height:48px;padding:0 15px}#zoom{display:none}#prossima{right:0;height:52px;font-size:19px}#elenco{padding:20px 20px 40px}#elenco h2 b{font-size:33px}
+ .storia{display:block}#elenco>p{font-size:15.5px}
+ /* la figura occupa solo lo spazio che le serve: il riquadro 4:5 si stringe attorno al disegno */
+ .fig{--W:min(84vw/var(--bw),33vh/var(--bh));position:relative;justify-self:start;top:0;width:var(--W);max-width:none;height:auto;margin:calc(var(--by)*var(--W)*-1 + 4px) 0 calc((var(--by) + var(--bh) - 1.25)*var(--W) + 14px) calc(50vw - (var(--bx) + var(--bw)/2)*var(--W))}
+ .testo{padding:4px 20px 60px}.testo .vol{font-size:15.5px;margin:0 0 12px .4em}.vera{margin-bottom:18px}.testo h1{font-size:37px}.testo .luogo{margin:12px 0 22px;font-size:21px}.testo p{font-size:19px}.testo blockquote p{font:400 25px/1.26 Sansita,sans-serif}
+ .barra{padding:4px 18px 2px;gap:14px;justify-content:space-between}.barra a{font-size:17px;white-space:nowrap}
+ #didascalia{flex-wrap:wrap;padding:12px 18px;gap:6px 20px}#didascalia button{font-size:17px}#didascalia p{flex:1 0 100%;font-size:15.5px;line-height:1.35}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.u{font-weight:inherit;white-space:nowrap}
+/* firma, cookie e striscia delle visite: quello che sta in basso si alza di --av */
+#elenco>p a{color:inherit;display:inline-block;padding:11px 0}#cookie{margin-top:14px;font-size:15.5px;line-height:1.45;text-decoration:underline;min-height:44px}#cookie:hover{text-decoration-thickness:3px}
+#visite{position:fixed;z-index:10;left:0;right:0;bottom:0;background:#ffdd2d;color:#000;display:flex;align-items:center;justify-content:space-between;gap:12px 30px;padding:12px 26px}
+#visite p{margin:0;font-size:17px;line-height:1.35}
+#visite div{display:flex;gap:10px;flex:none}
+#visite button{min-width:118px;min-height:44px;padding:0 18px;background:#000;color:#fff;font:800 19px/1.1 Sansita,sans-serif}#visite button:hover{background:#fff;color:#000}
+#prossima,#zoom,#didascalia,#elenco,#aperta,#lente{bottom:var(--av,0px)}
+@media (max-width:700px){#visite{display:block;padding:10px 18px 12px}#visite p{font-size:15.5px;margin-bottom:9px}#visite button{flex:1}}

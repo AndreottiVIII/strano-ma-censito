@@ -1,0 +1,6 @@
+# nel repository va solo cio' che serve al sito
+/*
+!/.gitignore
+!/.htmlvalidate.json
+!/.github/
+!/docs/

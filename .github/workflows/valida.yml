@@ -1,0 +1,23 @@
+name: Controllo delle pagine
+
+# segnala gli errori ma non ferma la pubblicazione, che parte da sola dalla cartella docs/
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  valida:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validatore HTML
+        run: npx --yes html-validate@9.7.1 "docs/**/*.html"
+      - name: Nessun file oltre 2 MB
+        run: test -z "$(find docs -type f -size +2000000c -print | tee /dev/stderr)"
