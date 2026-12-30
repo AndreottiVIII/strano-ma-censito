@@ -52,7 +52,7 @@ header{position:relative;z-index:5}
 .cerca:focus-within{outline:3px solid #000;outline-offset:0}.tasti .cerca input:focus-visible{outline:0}
 .filtri .cerca{width:min(430px,100vw - 700px);margin:0 0 10px}
 .temi{display:flex;gap:4px}
-.temi button{height:44px;padding:0 clamp(6px,.92vw,13px);font:800 clamp(15.4px,1.2vw,17.5px)/1.02 Sansita,sans-serif;white-space:nowrap;background:#fff}
+.temi button{height:44px;padding:0 clamp(5.5px,calc(3vw - 30.5px),13px);font:800 clamp(15.4px,1.2vw,17.5px)/1.02 Sansita,sans-serif;white-space:nowrap;background:#fff}
 .temi small{font:400 .87em/1 Commissioner,sans-serif;margin-left:.2em}
 .temi button:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .temi button[aria-pressed=true]{background:#000;color:#fff}

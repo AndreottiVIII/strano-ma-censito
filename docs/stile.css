@@ -31,7 +31,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .nasce .testo,.nasce .barra a{opacity:0;transition:none}.parole .testo,.parole .barra a{opacity:1;transition:opacity .2s}
 .storia{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100%}
 .fig{position:sticky;top:0;align-self:start;height:calc(100vh - 74px);max-width:100%;justify-self:center;aspect-ratio:4/5}
-.fig img{position:absolute;height:auto;transform:rotate(var(--g))}
+/* il riquadro della figura e' piu' grande del disegno: si tocca solo il disegno, cosi' non copre «Guarda la pagina vera» */
+.fig{pointer-events:none}.fig img{pointer-events:auto;position:absolute;height:auto;transform:rotate(var(--g))}
 .testo{padding:14px 6vw 90px 3vw;max-width:760px}
 .testo .vol{font-size:17px;line-height:1.5;margin:0 0 16px .4em}
 .vera{display:inline-block;margin:0 0 24px;background:#000;color:#fff;text-decoration:none;font:800 20px/1.1 Sansita,sans-serif;padding:11px 18px 12px}.vera:hover{background:#fff;color:#000}
